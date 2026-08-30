@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0",
+  "zenodo_publication_date": "2025-08-18",
+  "package": "Streamflow Simulation Data from Differentiable HBV and LSTM Models Using CAMELS Datasets",
+  "identifier_format": {
+    "numpy_id_dtype": "int64",
+    "text_id_format": "eight-digit zero-padded decimal string",
+    "axis_order_file": "basin_lists/simulation_basin_ids.json"
+  },
+  "time_convention": {
+    "calendar": "Gregorian",
+    "frequency": "daily",
+    "start_date_inclusive": "1980-10-01",
+    "all_end_date_inclusive": "2008-09-30",
+    "short_end_date_inclusive": "1999-09-30",
+    "short_context_period": "1980-10-01 through 1995-09-30",
+    "principal_evaluation_window": {
+      "start_index": 5478,
+      "start_date": "1995-10-01",
+      "end_index_exclusive": 6939,
+      "end_date_inclusive": "1999-09-30",
+      "length_days": 1461,
+      "applies_to": [
+        "py999_PUB_simulations.npy",
+        "py999_PUR_simulations.npy",
+        "py999_OBS.npy"
+      ]
+    }
+  },
+  "value_conventions": {
+    "simulation_unit": "mm/day",
+    "observation_unit": "mm/day",
+    "dtype": "float64",
+    "memory_order": "C",
+    "missing_value": "NaN",
+    "nan_policy": "NaNs are retained as stored and must be handled explicitly by downstream analyses."
+  },
+  "evaluation_scenarios": {
+    "temporal": {
+      "name": "Temporal test",
+      "purpose": "Temporal extrapolation",
+      "basin_behavior": "The basin set is held constant while the time period changes.",
+      "archive": "py999_ALL_simulations.npy",
+      "basin_split_files": null
+    },
+    "PUB": {
+      "name": "Prediction in Ungauged Basins",
+      "purpose": "Spatial interpolation",
+      "basin_behavior": "The time period is held constant while spatially stratified basin groups are held out.",
+      "archive": "py999_PUB_simulations.npy",
+      "split_directory": "basin_lists/PUB/",
+      "fold_count": 10,
+      "heldout_counts": [67, 67, 67, 67, 67, 67, 67, 67, 67, 68],
+      "training_is_complement": true,
+      "split_scope": "671 basins"
+    },
+    "PUR": {
+      "name": "Prediction in Ungauged Regions",
+      "purpose": "Spatial extrapolation",
+      "basin_behavior": "The time period is held constant while one geographic region is held out.",
+      "archive": "py999_PUR_simulations.npy",
+      "split_directory": "basin_lists/PUR/",
+      "region_count": 7,
+      "heldout_counts": [102, 109, 109, 79, 87, 94, 91],
+      "training_is_complement": true,
+      "split_scope": "671 basins",
+      "region_assignment_file": "basin_lists/PUR/PUR_regions.json",
+      "region_huc02_groups": {
+        "Region1": ["01", "02"],
+        "Region2": ["03", "06"],
+        "Region3": ["04", "05", "07"],
+        "Region4": ["09", "10"],
+        "Region5": ["08", "11", "12", "13"],
+        "Region6": ["14", "15", "16", "18"],
+        "Region7": ["17"]
+      }
+    },
+    "split_scope_note": "PUB and PUR split files cover all 671 CAMELS gauges. The published NumPy arrays contain the 531-basin analysis subset; intersect split IDs with basin_lists/simulation_basin_ids.json before array indexing."
+  },
+  "simulation_axes": {
+    "axis_0": {
+      "name": "model_forcing",
+      "labels": [
+        "LSTM-Daymet",
+        "LSTM-NLDAS",
+        "LSTM-Maurer",
+        "dHBV-Daymet",
+        "dHBV-NLDAS",
+        "dHBV-Maurer"
+      ]
+    },
+    "axis_1": {
+      "name": "realization_member",
+      "ALL_count": 10,
+      "PUB_count": 3,
+      "PUR_count": 3,
+      "semantics": "Archived realization positions. The axis does not expose one common seed-label scheme across all model and experiment combinations."
+    },
+    "axis_2": {
+      "name": "basin",
+      "count": 531,
+      "labels_file": "basin_lists/simulation_basin_ids.json",
+      "membership_file": "basin_lists/subset_531_basin_ids.json",
+      "order_warning": "The membership file documents set membership; simulation_basin_ids.json documents exact array order."
+    },
+    "axis_3": {
+      "name": "date",
+      "frequency": "daily",
+      "date_generation": "start_date + integer day index"
+    }
+  },
+  "arrays": [
+    {
+      "file": "py999_ALL_simulations.npy",
+      "kind": "simulation",
+      "shape": [6, 10, 531, 10227],
+      "dtype": "float64",
+      "order": "C",
+      "axes": ["model_forcing", "realization_member", "basin", "date"],
+      "axis_2_labels_file": "basin_lists/simulation_basin_ids.json",
+      "date_coverage": {
+        "start": "1980-10-01",
+        "end": "2008-09-30",
+        "days": 10227
+      },
+      "units": "mm/day",
+      "evaluation_window": {
+        "start_index": null,
+        "note": "The full temporal/all archive is provided; select the temporal experiment window as defined by the paper."
+      },
+      "nan_count": 1433700,
+      "nan_behavior": "The first 90 days of the three LSTM model/forcing slices are NaN; missing values are otherwise retained."
+    },
+    {
+      "file": "py999_PUB_simulations.npy",
+      "kind": "simulation",
+      "shape": [6, 3, 531, 6939],
+      "dtype": "float64",
+      "order": "C",
+      "axes": ["model_forcing", "realization_member", "basin", "date"],
+      "axis_2_labels_file": "basin_lists/simulation_basin_ids.json",
+      "date_coverage": {
+        "start": "1980-10-01",
+        "end": "1999-09-30",
+        "days": 6939
+      },
+      "units": "mm/day",
+      "evaluation_window": {
+        "start_index": 5478,
+        "start": "1995-10-01",
+        "end_index_exclusive": 6939,
+        "end": "1999-09-30",
+        "days": 1461
+      },
+      "nan_count": 430110,
+      "nan_behavior": "The first 90 days of the three LSTM model/forcing slices are NaN; missing values are retained."
+    },
+    {
+      "file": "py999_PUR_simulations.npy",
+      "kind": "simulation",
+      "shape": [6, 3, 531, 6939],
+      "dtype": "float64",
+      "order": "C",
+      "axes": ["model_forcing", "realization_member", "basin", "date"],
+      "axis_2_labels_file": "basin_lists/simulation_basin_ids.json",
+      "date_coverage": {
+        "start": "1980-10-01",
+        "end": "1999-09-30",
+        "days": 6939
+      },
+      "units": "mm/day",
+      "evaluation_window": {
+        "start_index": 5478,
+        "start": "1995-10-01",
+        "end_index_exclusive": 6939,
+        "end": "1999-09-30",
+        "days": 1461
+      },
+      "nan_count": 430110,
+      "nan_behavior": "The first 90 days of the three LSTM model/forcing slices are NaN; missing values are retained."
+    },
+    {
+      "file": "py999_OBS.npy",
+      "kind": "observation",
+      "shape": [531, 10227],
+      "dtype": "float64",
+      "order": "C",
+      "axes": ["basin", "date"],
+      "axis_0_labels_file": "basin_lists/simulation_basin_ids.json",
+      "date_coverage": {
+        "start": "1980-10-01",
+        "end": "2008-09-30",
+        "days": 10227
+      },
+      "units": "mm/day",
+      "axes": ["basin", "date"],
+      "evaluation_window": {
+        "full_array_slice": "[:, 5478:]",
+        "start_index": 5478,
+        "start": "1995-10-01",
+        "end_index_exclusive": 6939,
+        "end": "1999-09-30",
+        "days": 1461
+      },
+      "nan_count": 96422,
+      "nan_behavior": "Missing observations are retained as NaN."
+    },
+    {
+      "file": "py999_ids.npy",
+      "kind": "basin_identifier",
+      "shape": [531],
+      "dtype": "int64",
+      "order": "C",
+      "axes": ["basin"],
+      "axis_0_labels": "Numeric gauge IDs; format as eight-digit strings.",
+      "units": null,
+      "date_coverage": null,
+      "evaluation_window": null,
+      "nan_count": 0,
+      "nan_behavior": "Not applicable. Format values as eight-digit strings for joins."
+    }
+  ],
+  "metadata_files": {
+    "basin_information": "basin_information/gauge_information_671.tsv",
+    "basin_information_schema": "basin_information/schema.json",
+    "all_basin_membership": "basin_lists/all_671_basin_ids.json",
+    "subset_basin_membership": "basin_lists/subset_531_basin_ids.json",
+    "simulation_axis_order": "basin_lists/simulation_basin_ids.json",
+    "pub_splits": "basin_lists/PUB/Fold*_heldout_basin_ids.json and basin_lists/PUB/Fold*_training_basin_ids.json",
+    "pur_splits": "basin_lists/PUR/Region*_heldout_basin_ids.json, basin_lists/PUR/Region*_training_basin_ids.json, and basin_lists/PUR/PUR_regions.json"
+  },
+  "references": [
+    {
+      "type": "article",
+      "doi": "10.5194/hess-29-6829-2025",
+      "url": "https://hess.copernicus.org/articles/29/6829/2025/"
+    },
+    {
+      "type": "record",
+      "doi": "10.5281/zenodo.16895228",
+      "url": "https://zenodo.org/records/16895228"
+    },
+    {
+      "type": "documentation",
+      "url": "https://github.com/pjlicn/ensemble-streamflow"
+    }
+  ]
+}

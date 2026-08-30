@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "record": {
+    "title": "Streamflow Simulation Data from Differentiable HBV and LSTM Models Using CAMELS Datasets",
+    "doi": "10.5281/zenodo.16895228",
+    "url": "https://zenodo.org/records/16895228",
+    "publication_date": "2025-08-18",
+    "license": "CC BY 4.0",
+    "file_count": 6,
+    "total_size_bytes": 3711275462
+  },
+  "scope": {
+    "binary_files_hosted_on_github": false,
+    "github_role": "Supplemental documentation, basin metadata, split definitions, schemas, and checksums.",
+    "zenodo_role": "Authoritative immutable numerical archive."
+  },
+  "files": [
+    {
+      "path": "py999_ALL_simulations.npy",
+      "size_bytes": 2606657888,
+      "md5": "9d6c0eaffaedc252346def7c13a89b4c",
+      "sha256": "f25bf25996dcdcd1f788f54dfe780ba430c7d59b8fbd665c591f2b97b30716a3"
+    },
+    {
+      "path": "py999_PUB_simulations.npy",
+      "size_bytes": 530583824,
+      "md5": "1f83befcd26861e7588075522e1658d2",
+      "sha256": "4ab3a47066f29c898d3b27dfb2aec2c76287828bed283385e14e54247c18a8e9"
+    },
+    {
+      "path": "py999_OBS.npy",
+      "size_bytes": 43444424,
+      "md5": "1d913eaf2cbe4c0807a6ccc1891fb8f2",
+      "sha256": "299fb047eb63616f9073ddbe76eb2bc891233f00a25cfc307ba2664cf65128c4"
+    },
+    {
+      "path": "py999_ids.npy",
+      "size_bytes": 4376,
+      "md5": "9ad03e474ef46299f8167e59088d98a2",
+      "sha256": "6f3d21a2cbc3dd1f119e0a31bca421c31501ffc685d5d3f9e929c5e83c190524"
+    },
+    {
+      "path": "py999_PUR_simulations.npy",
+      "size_bytes": 530583824,
+      "md5": "1e908d47d25522f883300be159713b72",
+      "sha256": "b42f8e1d1b5ed3f375e9fec4836b4e3883801495a551af624cdc5c0b77d10ee6"
+    },
+    {
+      "path": "readme.md",
+      "size_bytes": 1126,
+      "md5": "170b30f655c867b9b4e1eb8ae11a0b0e",
+      "sha256": "9f6b87e9de3e7ceaa8a5a07cf47297ef9c2e0d7a514880d6ff9c4f0ca270e2c7"
+    }
+  ]
+}

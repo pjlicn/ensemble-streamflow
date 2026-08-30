@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.0",
+  "source_file": "gauge_information_671.tsv",
+  "format": "tab-separated values",
+  "encoding": "UTF-8",
+  "row_count": 671,
+  "data_column_count": 6,
+  "columns": [
+    {
+      "name": "HUC_02",
+      "type": "string",
+      "width": 2,
+      "description": "Two-digit USGS hydrologic unit code used for PUR region assignment."
+    },
+    {
+      "name": "GAGE_ID",
+      "type": "string",
+      "width": 8,
+      "description": "Zero-padded eight-character CAMELS gauge identifier."
+    },
+    {
+      "name": "GAGE_NAME",
+      "type": "string",
+      "description": "Gauge name from the CAMELS metadata."
+    },
+    {
+      "name": "LAT",
+      "type": "number",
+      "unit": "decimal degrees",
+      "description": "Gauge latitude."
+    },
+    {
+      "name": "LONG",
+      "type": "number",
+      "unit": "decimal degrees",
+      "description": "Gauge longitude."
+    },
+    {
+      "name": "DRAINAGE_AREA_KM2",
+      "type": "number",
+      "unit": "km2",
+      "description": "Gauge drainage area."
+    }
+  ],
+  "identifier_rules": {
+    "HUC_02": "Exactly two ASCII digits.",
+    "GAGE_ID": "Exactly eight ASCII digits, including leading zeroes.",
+    "uniqueness": "GAGE_ID is unique across all 671 data rows."
+  },
+  "legacy_header_note": "The preserved legacy header line contains padding tabs and therefore more tab-separated fields than the six-field data rows. Parse the six data fields in each non-header row according to the canonical columns above.",
+  "missing_values": "No missing values are expected in the six data columns.",
+  "uses": [
+    "The GAGE_ID set is the authoritative 671-gauge metadata set.",
+    "HUC_02 is used to verify PUR regional assignments.",
+    "The 531-basin NumPy axis order is provided separately in basin_lists/simulation_basin_ids.json."
+  ]
+}

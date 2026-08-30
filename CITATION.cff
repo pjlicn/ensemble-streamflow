@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+title: "Streamflow Simulation Data from Differentiable HBV and LSTM Models Using CAMELS Datasets"
+message: "If you use these data, please cite both the Zenodo dataset and the accompanying HESS article."
+type: dataset
+authors:
+  - family-names: Li
+    given-names: Peijun
+  - family-names: Song
+    given-names: Yalan
+  - family-names: Pan
+    given-names: Ming
+  - family-names: Lawson
+    given-names: Kathryn
+  - family-names: Shen
+    given-names: Chaopeng
+doi: 10.5281/zenodo.16895228
+url: https://zenodo.org/records/16895228
+repository-code: https://github.com/pjlicn/ensemble-streamflow
+date-released: 2025-08-18
+license: CC-BY-4.0
+keywords:
+  - streamflow simulation
+  - CAMELS
+  - LSTM
+  - differentiable HBV
+  - ensemble hydrology
+references:
+  - type: article
+    title: "Ensembling differentiable process-based and data-driven models with diverse meteorological forcing datasets to advance streamflow simulation"
+    authors:
+      - family-names: Li
+        given-names: Peijun
+      - family-names: Song
+        given-names: Yalan
+      - family-names: Pan
+        given-names: Ming
+      - family-names: Lawson
+        given-names: Kathryn
+      - family-names: Shen
+        given-names: Chaopeng
+    journal: Hydrology and Earth System Sciences
+    volume: 29
+    pages: 6829-6861
+    year: 2025
+    doi: 10.5194/hess-29-6829-2025
