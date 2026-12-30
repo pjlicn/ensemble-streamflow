@@ -193,9 +193,8 @@
         "days": 10227
       },
       "units": "mm/day",
-      "axes": ["basin", "date"],
       "evaluation_window": {
-        "full_array_slice": "[:, 5478:]",
+        "full_array_slice": "[:, 5478:6939]",
         "start_index": 5478,
         "start": "1995-10-01",
         "end_index_exclusive": 6939,
